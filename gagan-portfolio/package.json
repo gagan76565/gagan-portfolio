@@ -1,0 +1,19 @@
+{
+  "name": "gagan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "I.Gagan — Full-Stack Developer & AI Engineer portfolio",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs dist",
+    "check:links": "node scripts/check-links.mjs",
+    "test": "node tests/e2e.mjs",
+    "assets:brand": "node tools/make_brand_assets.mjs",
+    "assets:resume": "node tools/make_resume.mjs"
+  }
+}

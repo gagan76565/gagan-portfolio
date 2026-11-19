@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080c">
+  <meta name="color-scheme" content="dark light">
+
+  <!--@seo-->
+
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preload" href="/fonts/inter-display-600.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+
+  <!-- Theme + JS flag set before first paint so there is no flash -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try { var t = localStorage.getItem('ig-theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m && d.dataset.theme === 'light') m.setAttribute('content', '#f5f6fa');
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/chrome.css">
+  <link rel="stylesheet" href="/src/styles/hero.css">
+  <link rel="stylesheet" href="/src/styles/sections.css">
+  <link rel="stylesheet" href="/src/styles/mockups.css">
+  <link rel="stylesheet" href="/src/styles/projects.css">
+  <link rel="stylesheet" href="/src/styles/vibe.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true"><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- Opening sequence. Visible immediately (before JS) so there is never a blank flash. -->
+  <div class="pre" id="preloader" role="status" aria-label="Loading portfolio">
+    <div class="pre__glow" aria-hidden="true"></div>
+    <div class="pre__center">
+      <svg class="pre__mark" viewBox="0 0 120 100" aria-hidden="true">
+        <defs><linearGradient id="preGrad" x1="0" x2="1"><stop offset="0" stop-color="#5cc4d4"/><stop offset=".55" stop-color="#6f8cf0"/><stop offset="1" stop-color="#968cf0"/></linearGradient></defs>
+        <path pathLength="1" d="M14 16V84"/>
+        <path pathLength="1" d="M104 34C97 22 84 15 69 15C46 15 34 31 34 50C34 69 46 85 69 85C88 85 101 74 101 55H72"/>
+      </svg>
+      <div class="pre__name" aria-hidden="true"><span style="--i:0">I</span><span style="--i:1">.</span><span style="--i:2">G</span><span style="--i:3">A</span><span style="--i:4">G</span><span style="--i:5">A</span><span style="--i:6">N</span></div>
+    </div>
+    <div class="pre__meter"><span>Full-Stack · AI</span><span class="pre__count" data-pre-count>00</span></div>
+    <div class="pre__bar"></div>
+  </div>
+
+  <div id="app"></div>
+
+  <noscript>
+    <div style="max-width:42rem;margin:6rem auto;padding:0 1.5rem;line-height:1.6">
+      <h1>I.Gagan — Full-Stack Developer &amp; AI Engineer</h1>
+      <p>Computer science student (B.Sc. BITS Pilani, expected 2028; B.Tech NIAT, expected 2029) building full-stack applications and AI products with React, FastAPI, Flask, PostgreSQL, pgvector and RAG.</p>
+      <p>Projects: Sri Anantha Cart (client e-commerce platform), AI Resume Ranker, EventPulse AI, JanMitra AI, TriageFlow AI, SmartStock AI and an AI Mental Wellness Ecosystem.</p>
+      <p><a href="https://github.com/gagan76565">GitHub</a> · <a href="https://www.linkedin.com/in/igagan76565">LinkedIn</a></p>
+      <p>This portfolio uses JavaScript for its interactive experience.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+/* ───────── Vibrant theme layer (loaded last) ─────────
+   A multi-colour palette: every section gets its own accent pair (--a1/--a2) and gradients animate slowly.
+   The hero avatar itself is deliberately calm and neutral. Colour/glow only — layout lives in the other files. */
+:root {
+  /* calm, professional palette: muted blues, teal, sage, with soft rose and amber used sparingly */
+  --cyan: #5cc4d4;
+  --blue: #6f8cf0;
+  --violet: #968cf0;
+  --pink: #d98fab;
+  --orange: #e0a671;
+  --yellow: #e0c27c;
+  --lime: #8ccaa0;
+  --teal: #5fc4b8;
+  --grad: linear-gradient(100deg, var(--cyan) 0%, var(--blue) 50%, var(--violet) 100%);
+  --grad-soft: linear-gradient(135deg, rgba(92,196,212,0.14), rgba(111,140,240,0.12) 50%, rgba(150,140,240,0.14));
+  --a1: var(--cyan);
+  --a2: var(--blue);
+}
+:root[data-theme="light"] {
+  --cyan: #0b8fa3;
+  --blue: #3556d8;
+  --violet: #6650d0;
+  --pink: #b8567a;
+  --orange: #b9732f;
+  --yellow: #a8832a;
+  --lime: #3f8a5a;
+  --teal: #168a80;
+  --grad-soft: linear-gradient(135deg, rgba(11,143,163,0.1), rgba(53,86,216,0.08) 50%, rgba(102,80,208,0.1));
+}
+::selection { background: color-mix(in srgb, var(--blue) 40%, transparent); }
+
+/* per-section accent pairs */
+#about { --a1: var(--cyan); --a2: var(--lime); }
+#skills { --a1: var(--violet); --a2: var(--pink); }
+#projects { --a1: var(--orange); --a2: var(--pink); }
+#experience { --a1: var(--blue); --a2: var(--teal); }
+#education { --a1: var(--lime); --a2: var(--yellow); }
+#achievements { --a1: var(--yellow); --a2: var(--orange); }
+#contact { --a1: var(--pink); --a2: var(--violet); }
+
+/* soft coloured light in each section's corners (gradients, no blur filters) */
+.section { overflow-x: clip; }
+.section::before, .section::after { content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%; width: min(60vw, 760px); aspect-ratio: 1; }
+.section::before { left: -18vw; top: 4%; background: radial-gradient(closest-side, color-mix(in srgb, var(--a1) 11%, transparent), transparent); }
+.section::after { right: -20vw; bottom: 2%; background: radial-gradient(closest-side, color-mix(in srgb, var(--a2) 9%, transparent), transparent); }
+:root[data-theme="light"] .section::before, :root[data-theme="light"] .section::after { opacity: 0.6; }
+
+/* page-wide colour drift */
+.ambient i { position: absolute; border-radius: 50%; will-change: transform; }
+.ambient i:nth-child(1) { width: 50vw; height: 50vw; left: 30vw; bottom: -26vw; background: radial-gradient(closest-side, color-mix(in srgb, var(--violet) 12%, transparent), transparent); animation: drift-b 38s ease-in-out infinite alternate; }
+.ambient i:nth-child(2) { width: 40vw; height: 40vw; right: 8vw; top: -16vw; background: radial-gradient(closest-side, color-mix(in srgb, var(--teal) 9%, transparent), transparent); animation: drift-a 44s ease-in-out infinite alternate; }
+:root[data-theme="light"] .ambient i { opacity: 0.5; }
+
+/* animated gradient text */
+@keyframes flow { to { background-position: 300% 0; } }
+.grad-text, .h2 em, .hero__headline em, .contact__title em {
+  background: linear-gradient(100deg, var(--a1), var(--a2));
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  padding-right: 0.08em;
+}
+.hero__headline em { --a1: var(--cyan); --a2: var(--violet); }
+.contact__title em { --a1: var(--violet); --a2: var(--pink); }
+
+/* name stays crisp white; only the dot carries colour */
+.hero__name .ch--dot > span { color: var(--teal); }
+
+/* eyebrows, rules, bullets */
+.eyebrow::before, .hero__role::before { background: linear-gradient(90deg, var(--a1), var(--a2)); height: 2px; border-radius: 2px; }
+.eyebrow b { background: linear-gradient(90deg, var(--a1), var(--a2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
+
+/* buttons */
+.btn--primary { background: linear-gradient(100deg, #5b78e6, #7a6fe0); color: #fff; }
+.btn--primary:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--blue) 55%, transparent), 0 14px 40px -12px color-mix(in srgb, var(--blue) 55%, transparent); }
+.btn:not(.btn--primary):hover { border-color: color-mix(in srgb, var(--blue) 50%, var(--line-2)); }
+
+/* cards pick up the section colours */
+.hl:nth-child(4n+1) .hl__ico { background: linear-gradient(135deg, color-mix(in srgb, var(--pink) 30%, transparent), color-mix(in srgb, var(--orange) 24%, transparent)); }
+.hl:nth-child(4n+2) .hl__ico { background: linear-gradient(135deg, color-mix(in srgb, var(--cyan) 30%, transparent), color-mix(in srgb, var(--lime) 24%, transparent)); }
+.hl:nth-child(4n+3) .hl__ico { background: linear-gradient(135deg, color-mix(in srgb, var(--violet) 32%, transparent), color-mix(in srgb, var(--pink) 24%, transparent)); }
+.hl:nth-child(4n) .hl__ico { background: linear-gradient(135deg, color-mix(in srgb, var(--yellow) 30%, transparent), color-mix(in srgb, var(--orange) 24%, transparent)); }
+.stat:nth-child(5n+1) .stat__n { color: var(--cyan); }
+.stat:nth-child(5n+2) .stat__n { color: var(--lime); }
+.stat:nth-child(5n+3) .stat__n { color: var(--yellow); }
+.stat:nth-child(5n+4) .stat__n { color: var(--pink); }
+.stat:nth-child(5n) .stat__n { color: var(--violet); }
+.tl-item:nth-of-type(6n+1)::before { border-color: var(--cyan); } .tl-item:nth-of-type(6n+2)::before { border-color: var(--lime); }
+.tl-item:nth-of-type(6n+3)::before { border-color: var(--pink); } .tl-item:nth-of-type(6n+4)::before { border-color: var(--orange); }
+.tl-item:nth-of-type(6n+5)::before { border-color: var(--violet); } .tl-item:nth-of-type(6n)::before { border-color: var(--yellow); }
+.skills__tab[aria-selected="true"]::before { background: linear-gradient(var(--violet), var(--pink)); }
+.dot--build { background: var(--orange); }
+
+/* ───────── Hero: calm, neutral avatar ───────── */
+.subject__aura::before { opacity: 0.16; }
+.subject__arch { background: linear-gradient(170deg, color-mix(in srgb, var(--violet) 14%, var(--bg-3)), var(--bg-2) 65%); box-shadow: var(--shadow-2), inset 0 0 90px color-mix(in srgb, var(--violet) 10%, transparent); }
+.subject__arch::before { background: radial-gradient(55% 40% at 50% 16%, rgba(255, 255, 255, 0.1), transparent 70%), radial-gradient(70% 55% at 80% 100%, color-mix(in srgb, var(--violet) 18%, transparent), transparent 70%); }
+.subject__scan { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.05), transparent); }
+
+.subject__cut-inner { grid-template-rows: minmax(0, 1fr); min-height: 0; transform-origin: 50% 100%; animation: breathe 5.5s ease-in-out 3s infinite; }
+.subject__cut img { min-height: 0; max-height: 100%; filter: saturate(0.95) drop-shadow(0 0 22px rgba(255, 255, 255, 0.14)) drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45)); }
+.subject__grade { opacity: 0.12; }
+@keyframes breathe { 50% { transform: scale(1.012) translateY(-0.6%); } }
+.is-talking .subject__cut-inner { animation: talk 0.42s ease-in-out infinite; }
+@keyframes talk { 0%, 100% { transform: scale(1) rotate(0); } 35% { transform: scale(1.018, 1.026) translateY(-0.8%) rotate(-0.5deg); } 70% { transform: scale(1.006, 1.012) translateY(-0.3%) rotate(0.4deg); } }
+
+/* sparkles are switched off for the calm look (markup kept, easy to re-enable) */
+.subject__spark { display: none; position: absolute; inset: auto; width: 1.1rem; height: 1.1rem; color: var(--c, var(--yellow)); opacity: 0; animation: twinkle 3.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.9s + 3s); }
+.subject__spark svg { width: 100%; height: 100%; display: block; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(90deg); } }
+
+/* ───────── Avatar welcome bubble ───────── */
+.hello {
+  position: absolute; z-index: 6; right: -5%; top: 10%; max-width: min(15.5rem, 46%); pointer-events: none;
+  padding: 0.8rem 1.05rem 0.85rem; border-radius: 1.3rem 1.3rem 1.3rem 0.3rem;
+  background: color-mix(in srgb, var(--bg-3) 82%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: var(--text); font-weight: 500; font-size: 0.95rem; line-height: 1.3; letter-spacing: -0.01em;
+  border: 1px solid var(--line-2);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  opacity: 0; transform: translateY(10px) scale(0.7); transform-origin: 0% 100%;
+  transition: opacity 0.4s ease, transform 0.6s var(--ease-spring);
+  font-family: var(--font-body), "Nirmala UI", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+}
+.hello::after { content: ""; position: absolute; left: -0.45rem; bottom: 0.55rem; width: 0.9rem; height: 0.9rem; clip-path: polygon(100% 0, 100% 100%, 0 70%); background: color-mix(in srgb, var(--bg-3) 92%, var(--line-2)); }
+.hello.is-on { opacity: 1; transform: none; animation: hello-float 4.5s ease-in-out infinite; }
+@keyframes hello-float { 50% { transform: translateY(-5px); } }
+.hello__wave { display: inline-block; margin-right: 0.3rem; transform-origin: 70% 80%; }
+.hello.is-on .hello__wave { animation: wave 1.6s ease-in-out infinite; }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+.hello__caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: currentColor; animation: caret 0.8s steps(1) infinite; }
+.hello.is-done .hello__caret { display: none; }
+@keyframes caret { 50% { opacity: 0; } }
+
+@media (max-width: 980px) {
+  .hello { right: -2%; top: 1%; max-width: 54%; font-size: 0.84rem; padding: 0.6rem 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grad-text, .h2 em, .hero__headline em, .contact__title em, .hero__name .ch > span, .btn--primary,
+  .subject__cut-inner, .subject__spark, .hello.is-on, .hello.is-on .hello__wave, .hello__caret { animation: none; }
+  .hello { transition: none; }
+}
+
+/* chips may overhang the fade mask on every side except the bottom edge, which stays cleanly cut */
+.subject-wrap { -webkit-mask-clip: no-clip; mask-clip: no-clip; clip-path: inset(-30% -30% 0 -30%); }
