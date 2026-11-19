@@ -4,9 +4,9 @@ import { esc, icons } from '../utils/dom.js';
 
 const CHIPS = [
   { label: 'RAG', c: 'var(--cyan)', pos: 'left:-2%;top:26%', dx: 34, dy: 16, dz: '110px' },
-  { label: 'FastAPI', c: 'var(--blue)', pos: 'right:-3%;top:15%', dx: -28, dy: 20, dz: '70px' },
-  { label: 'React 19', c: 'var(--violet)', pos: 'left:0;bottom:30%', dx: 22, dy: -14, dz: '90px' },
-  { label: 'pgvector', c: 'var(--amber)', pos: 'right:-2%;bottom:22%', dx: -36, dy: -10, dz: '130px' },
+  { label: 'FastAPI', c: 'var(--lime)', pos: 'right:-3%;top:46%', dx: -28, dy: 20, dz: '70px' },
+  { label: 'React 19', c: 'var(--pink)', pos: 'left:0;bottom:30%', dx: 22, dy: -14, dz: '90px' },
+  { label: 'pgvector', c: 'var(--yellow)', pos: 'right:-2%;bottom:20%', dx: -36, dy: -10, dz: '130px' },
 ];
 
 export function heroSection() {
@@ -19,6 +19,13 @@ export function heroSection() {
     (c, i) =>
       `<span class="sub-chip" aria-hidden="true" style="${c.pos};--i:${i};--dx:${c.dx};--dy:${c.dy};--dz:${c.dz};--c:${c.c}"><span><i></i>${esc(c.label)}</span></span>`,
   ).join('');
+
+  const star = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.7 6.4 5.6 11.3 12 12-6.4.7-11.3 5.6-12 12-.7-6.4-5.6-11.3-12-12C6.4 11.3 11.3 6.4 12 0Z"/></svg>';
+  const SPARKS = [
+    ['left:8%;top:14%', 'var(--yellow)'], ['right:6%;top:30%', 'var(--cyan)'], ['left:2%;top:58%', 'var(--pink)'],
+    ['right:3%;bottom:30%', 'var(--lime)'], ['left:30%;top:4%', 'var(--orange)'],
+  ];
+  const sparks = SPARKS.map(([pos, c], i) => `<span class="subject__spark" aria-hidden="true" style="${pos};--c:${c};--i:${i}">${star}</span>`).join('');
 
   const edu = education
     .map((e) => `<span class="chip"><i class="dot dot--build"></i>${esc(e.degree.replace('in Computer Science', 'CS'))} · ${esc(e.school)} · ${e.expected}</span>`)
@@ -58,7 +65,10 @@ export function heroSection() {
         </div>
         <canvas class="subject__fx" aria-hidden="true" data-particles></canvas>
         ${chips}
+        ${sparks}
       </div>
+      <div class="hello" data-hello aria-hidden="true"><span class="hello__wave">👋</span><span data-hello-text></span><i class="hello__caret"></i></div>
+      <p class="sr-only">Hi, I’m Gagan — welcome to my portfolio.</p>
     </div>
 
     <div class="hero__copy">
