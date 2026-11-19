@@ -46,7 +46,7 @@ html:not(.js) .hero__foot { opacity: 1; }
 @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(0.8rem); opacity: 0; } 100% { opacity: 0; } }
 
 /* ═════════ Portrait stage ═════════ */
-.subject-wrap { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99.5%); mask-image: linear-gradient(180deg, #000 78%, transparent 99.5%); position: absolute; z-index: 3; right: calc(var(--gutter) - 2rem); bottom: 0; width: min(50%, 700px); height: min(96%, 52rem); perspective: 1400px; pointer-events: none; }
+.subject-wrap { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99.5%); -webkit-mask-clip: no-clip; mask-clip: no-clip; mask-image: linear-gradient(180deg, #000 78%, transparent 99.5%); position: absolute; z-index: 3; right: calc(var(--gutter) - 2rem); bottom: 0; width: min(50%, 700px); height: min(96%, 52rem); perspective: 1400px; pointer-events: none; }
 .subject {
   position: absolute; inset: 0; transform-style: preserve-3d;
   transform: translate3d(0, calc(var(--sp) * -70px), 0) scale(calc(1 + var(--sp) * 0.06)) rotateY(calc(var(--mx) * 7deg)) rotateX(calc(var(--my) * -4deg));

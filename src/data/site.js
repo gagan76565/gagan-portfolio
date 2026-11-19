@@ -92,8 +92,8 @@ export const navItems = [
 
 /** Hero portrait. Run tools/make_cutout.py on your photo to generate these three files. */
 export const portrait = {
-  cutout: '/images/gagan-avatar.webp', // stylised pop-art avatar (tools/make_avatar.py). Use /images/gagan-cutout.webp for the realistic cut-out.
+  cutout: '/images/gagan-cutout.webp', // transparent cut-out of you (made by tools/make_cutout.py)
   plate: '/images/gagan-plate.jpg', // blurred background plate (optional)
   photo: '/images/gagan.jpg', // original, used only if no cutout exists
-  alt: 'Illustrated, pop-art style avatar of I. Gagan',
+  alt: 'Portrait of I. Gagan',
 };

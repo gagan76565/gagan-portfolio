@@ -13,7 +13,6 @@ import { initResume } from './components/resume.js';
 import { initCursor } from './components/cursor.js';
 import { initMagnetic, initTilt, initSpotlight, initButtonGlow } from './components/interactions.js';
 import { initHero } from './components/hero.js';
-import { initHello } from './components/hello.js';
 import { initSkills, initFocusList } from './components/skills.js';
 import { initEcosystem, initProjectModal } from './components/projects.js';
 import { initTimeline } from './components/timeline.js';
@@ -62,7 +61,6 @@ function boot() {
   initButtonGlow();
 
   const heroReady = initHero();
-  initHello();
   runPreloader([heroReady]).then(() => {
     // deep links: #projects, #project-<id>, …
     const h = location.hash.slice(1);

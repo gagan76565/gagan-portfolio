@@ -11,7 +11,7 @@ import { ticker } from '../animations/ticker.js';
 export function initParticles(canvas, { reduced, count }) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
-  const COLORS = ['47,214,236', '154,120,255', '255,79,163', '255,138,61', '255,210,63', '166,240,74', '255,255,255'];
+  const COLORS = ['47,214,236', '91,130,255', '154,120,255', '255,255,255'];
   let w = 0, h = 0, dpr = 1;
   let active = true;
 
