@@ -9,10 +9,12 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preload" href="/fonts/inter-display-600.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/src/styles/signal.css">
+<link rel="stylesheet" href="/src/styles/kinetic.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
+<canvas id="kinetic-canvas" aria-hidden="true"></canvas>
 <header class="mast wrap">
   <a class="wordmark" href="#home" aria-label="I. Gagan, home"><span>ig<span>.</span></span><small>INDEPENDENT<br>BUILDER</small></a>
   <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="#lab">Lab</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
@@ -27,7 +29,9 @@
   <p class="lede">Computer science student building commerce systems and AI tools that make their decisions easy to inspect.</p>
   <div class="actions"><a href="#projects" class="cta primary">Explore my work <span aria-hidden="true">↘</span></a><a href="#lab" class="cta outline">Try a demo <span aria-hidden="true">↗</span></a></div>
 </div>
-<figure class="poster" id="poster">
+<figure class="poster" id="poster" data-scene="orbit">
+  <div class="lens" aria-hidden="true"></div>
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="poster-grid" aria-hidden="true"></div>
   <svg class="orbital" aria-hidden="true" viewBox="0 0 480 470" fill="none"><ellipse cx="240" cy="245" rx="198" ry="72" transform="rotate(-31 240 245)"/><ellipse cx="239" cy="245" rx="209" ry="91" transform="rotate(28 239 245)"/><circle cx="239" cy="245" r="153" stroke-dasharray="1 8"/></svg>
   <span class="poster-label">FIG 01<br>THE BUILDER</span>
@@ -36,10 +40,11 @@
   <img src="/images/gagan-cutout.webp" alt="Portrait of I. Gagan" width="600" height="760" fetchpriority="high">
   <span class="chip chip-top" aria-hidden="true">01 / FROM SCHEMA</span>
   <span class="chip chip-bottom" aria-hidden="true">02 / TO SCREEN ↗</span>
+  <button type="button" id="pulse" aria-label="Send a pulse through the effect">Pulse <span aria-hidden="true">✦</span></button>
   <figcaption><span>INDIA · 2026</span><span>DESIGN / BUILD / SHIP</span></figcaption>
 </figure>
 <div class="hero-index">
-  <span class="eyebrow">01 / SIGNAL STUDIO</span>
+  <div class="motion-station"><span class="eyebrow">SIGNAL MODES</span><div id="scene-select" role="group" aria-label="Hero effect"><button type="button" data-scene="orbit" aria-pressed="true">Orbit</button><button type="button" data-scene="prism" aria-pressed="false">Prism</button><button type="button" data-scene="warp" aria-pressed="false">Warp</button></div></div>
   <div class="palette" role="group" aria-label="Accent palette"><span>PALETTE</span><button type="button" data-palette="violet" aria-label="Electric violet" aria-pressed="true"></button><button type="button" data-palette="blue" aria-label="Cobalt and lime" aria-pressed="false"></button><button type="button" data-palette="rose" aria-label="Cherry and peach" aria-pressed="false"></button></div>
   <button id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button>
 </div>
@@ -88,4 +93,5 @@
  <div id="command-list"></div></div>
 </dialog>
 <script type="module" src="/src/signal.js"></script>
+<script type="module" src="/src/kinetic.js"></script>
 </body></html>

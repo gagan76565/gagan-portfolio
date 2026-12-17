@@ -85,18 +85,6 @@ function setMotion(mode){
 setMotion(read('signal-motion')==='reduce'||reduce.matches);
 motionButton.addEventListener('click',()=>{if(reduce.matches){setMotion(true);return}const on=motionButton.getAttribute('aria-pressed')!=='true';setMotion(on);save('signal-motion',on?'reduce':'full')});
 reduce.addEventListener('change',()=>setMotion(reduce.matches||read('signal-motion')==='reduce'));
-const effect=$('#poster');
-const fine=matchMedia('(hover:hover) and (pointer:fine)');
-let tiltId=0;
-effect.addEventListener('pointermove',e=>{
-  if(!fine.matches||reduce.matches||document.documentElement.dataset.motion==='reduce')return;
-  cancelAnimationFrame(tiltId);tiltId=requestAnimationFrame(()=>{
-    const rect=effect.getBoundingClientRect();
-    effect.style.setProperty('--ry',((e.clientX-rect.left)/rect.width-.5)*9+'deg');
-    effect.style.setProperty('--rx',(.5-(e.clientY-rect.top)/rect.height)*7+'deg');
-  })
-});
-effect.addEventListener('pointerleave',()=>{cancelAnimationFrame(tiltId);effect.style.setProperty('--rx','0deg');effect.style.setProperty('--ry','0deg')});
 let scrollFrame=0;
 function progress(){scrollFrame=0;const max=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--progress',max>0?Math.min(1,scrollY/max):0)}
 addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(progress)},{passive:true});addEventListener('resize',progress,{passive:true});progress();
