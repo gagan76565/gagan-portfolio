@@ -1,49 +1,14 @@
-# I.Gagan — Portfolio
+# I. Gagan · Signal Studio
 
-Dark-first, zero-dependency portfolio (vanilla ES modules + CSS, no bundler, no runtime packages).
-All content lives in `src/data/` — nothing personal is hard-coded in the UI.
+A dependency-free portfolio exhibit with three persistent accent palettes, project filters and case studies, an architecture walkthrough, and two browser-only synthetic demonstrations. No form backend, analytics, or collection of visitor content. Email links open the visitor’s mail client.
 
 ## Run
-```bash
-npm run dev        # http://localhost:5173  (live, SEO block injected)
-npm run build      # → dist/   (copies public/ + src/, writes SEO, robots.txt, sitemap.xml)
-npm run preview    # serves dist/ on http://localhost:4173
-npm run check:links  # HEAD-checks every external URL in the config (needs internet)
-```
-Requires Node 18+. There is nothing to `npm install` to run or deploy the site.
 
-## Edit your content
-| What | File |
-| --- | --- |
-| Name, headline, email, LinkedIn, GitHub, education, certifications | `src/data/site.js` |
-| The 7 projects (features, status, links, caveats) | `src/data/projects.js` |
-| Skills | `src/data/skills.js` |
-| Timeline (approximate periods — edit to real months) | `src/data/journey.js` |
-| Contact form backend | `contact.endpoint` in `src/data/site.js` (Formspree / Web3Forms URL). Empty → the form opens the visitor's mail app and says nothing was sent. |
-| JanMitra / Wellness links | set `links.github` / `links.live` (and the status label) in `projects.js` |
+- `npm run dev`: local server with SEO markup (5173).
+- `npm run build`: production output in `dist/`.
+- `npm run preview`: serve the built output (4173).
+- `npm i --no-save playwright`, then `CHROME_PATH=/path/to/chromium npm test` against the preview. Set `TEST_BASE_URL` to override the default.
 
-Feature status badges: `live` (verified on the public site), `built`, `progress`, `planned`, `scope`.
+`index.html` owns the semantic sections, `src/styles/signal.css` the design and motion, `src/signal.js` the project content and interaction state. The case studies describe public capabilities and explicitly mark synthetic demonstrations. The résumé source is `tools/resume/resume.html`; `tools/make_resume.mjs` creates its PDF.
 
-## Assets
-```bash
-python3 tools/make_cutout.py photo.jpg           # hero portrait: cut-out + plate (+ --mask / --rect to refine)
-CHROME_PATH=/usr/bin/google-chrome node tools/make_brand_assets.mjs   # favicons + 1200×630 og-image (needs playwright)
-CHROME_PATH=/usr/bin/google-chrome node tools/make_resume.mjs         # rebuild resume PDF from tools/resume/resume.html
-```
-Resume PDF lives at `public/resume/I-Gagan-Resume.pdf`; the site's buttons switch on automatically when it exists.
-
-## Deploy to Vercel (free Hobby plan)
-1. Push this folder to a GitHub repo and import it at vercel.com/new (Framework: **Other**).
-   `vercel.json` already sets build command `node scripts/build.mjs` and output `dist`.
-2. In Project → Settings → Environment Variables add `SITE_URL=https://your-domain` (enables canonical, og:url, sitemap).
-3. Deploy. Add a custom domain later in Settings → Domains.
-
-## Tests
-```bash
-npm i -D playwright            # once, locally
-npm run dev &                  # in another shell
-CHROME_PATH=/path/to/chrome node tests/e2e.mjs
-```
-58 checks: console errors, nav, theme, skills tabs, modal, counters, form validation + submit modes, mobile menu,
-cursor, magnetic, reduced motion, overflow at 10 widths, a11y basics. The frame-pacing check is a headless
-software-GL regression guard only — not a real-device performance measurement.
+Deploy through the existing Git-linked Vercel project. Non-production previews should not be indexed. Use the same stable portfolio URL as the production canonical and in the résumé. Motion respects the OS preference; users can also reduce motion on the page.

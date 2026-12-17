@@ -1,73 +1,91 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-palette="violet">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07080c">
-  <meta name="color-scheme" content="dark light">
-
-  <!--@seo-->
-
-  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-
-  <link rel="preload" href="/fonts/inter-display-600.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-
-  <!-- Theme + JS flag set before first paint so there is no flash -->
-  <script>
-    (function () {
-      var d = document.documentElement;
-      d.classList.add('js');
-      try { var t = localStorage.getItem('ig-theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; } catch (e) {}
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m && d.dataset.theme === 'light') m.setAttribute('content', '#f5f6fa');
-    })();
-  </script>
-
-  <link rel="stylesheet" href="/src/styles/tokens.css">
-  <link rel="stylesheet" href="/src/styles/base.css">
-  <link rel="stylesheet" href="/src/styles/chrome.css">
-  <link rel="stylesheet" href="/src/styles/hero.css">
-  <link rel="stylesheet" href="/src/styles/sections.css">
-  <link rel="stylesheet" href="/src/styles/mockups.css">
-  <link rel="stylesheet" href="/src/styles/projects.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f9f5e8">
+<!--@seo-->
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/inter-display-600.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/src/styles/signal.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="ambient" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="progress" aria-hidden="true"></div>
-
-  <!-- Opening sequence. Visible immediately (before JS) so there is never a blank flash. -->
-  <div class="pre" id="preloader" role="status" aria-label="Loading portfolio">
-    <div class="pre__glow" aria-hidden="true"></div>
-    <div class="pre__center">
-      <svg class="pre__mark" viewBox="0 0 120 100" aria-hidden="true">
-        <defs><linearGradient id="preGrad" x1="0" x2="1"><stop offset="0" stop-color="#2fd6ec"/><stop offset=".55" stop-color="#5b82ff"/><stop offset="1" stop-color="#9a78ff"/></linearGradient></defs>
-        <path pathLength="1" d="M14 16V84"/>
-        <path pathLength="1" d="M104 34C97 22 84 15 69 15C46 15 34 31 34 50C34 69 46 85 69 85C88 85 101 74 101 55H72"/>
-      </svg>
-      <div class="pre__name" aria-hidden="true"><span style="--i:0">I</span><span style="--i:1">.</span><span style="--i:2">G</span><span style="--i:3">A</span><span style="--i:4">G</span><span style="--i:5">A</span><span style="--i:6">N</span></div>
-    </div>
-    <div class="pre__meter"><span>Full-Stack · AI</span><span class="pre__count" data-pre-count>00</span></div>
-    <div class="pre__bar"></div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="mast wrap">
+  <a class="wordmark" href="#home" aria-label="I. Gagan, home"><span>ig<span>.</span></span><small>INDEPENDENT<br>BUILDER</small></a>
+  <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="#lab">Lab</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="mast-end"><button type="button" class="command-button" data-command aria-label="Open quick navigation">⌘ <span>K</span></button><a class="resume" href="/resume/I-Gagan-Resume.pdf" target="_blank" rel="noopener">Résumé <span aria-hidden="true">↗</span></a></div>
+</header>
+<main id="main">
+<section class="hero wrap" id="home" aria-labelledby="hello">
+<div class="hero-copy">
+  <p class="eyebrow intro"><span class="indicator"></span> FULL-STACK DEVELOPMENT · APPLIED AI</p>
+  <h1 id="hello">I. GAGAN<span>.</span></h1>
+  <p class="hero-line">I build products.<br><em>Then I show how.</em></p>
+  <p class="lede">Computer science student building commerce systems and AI tools that make their decisions easy to inspect.</p>
+  <div class="actions"><a href="#projects" class="cta primary">Explore my work <span aria-hidden="true">↘</span></a><a href="#lab" class="cta outline">Try a demo <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure class="poster" id="poster">
+  <div class="poster-grid" aria-hidden="true"></div>
+  <svg class="orbital" aria-hidden="true" viewBox="0 0 480 470" fill="none"><ellipse cx="240" cy="245" rx="198" ry="72" transform="rotate(-31 240 245)"/><ellipse cx="239" cy="245" rx="209" ry="91" transform="rotate(28 239 245)"/><circle cx="239" cy="245" r="153" stroke-dasharray="1 8"/></svg>
+  <span class="poster-label">FIG 01<br>THE BUILDER</span>
+  <svg class="asterisk" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4v56M4 32h56M12 12l40 40M12 52l40-40" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+  <span class="signal-disk" aria-hidden="true"></span>
+  <img src="/images/gagan-cutout.webp" alt="Portrait of I. Gagan" width="600" height="760" fetchpriority="high">
+  <span class="chip chip-top" aria-hidden="true">01 / FROM SCHEMA</span>
+  <span class="chip chip-bottom" aria-hidden="true">02 / TO SCREEN ↗</span>
+  <figcaption><span>INDIA · 2026</span><span>DESIGN / BUILD / SHIP</span></figcaption>
+</figure>
+<div class="hero-index">
+  <span class="eyebrow">01 / SIGNAL STUDIO</span>
+  <div class="palette" role="group" aria-label="Accent palette"><span>PALETTE</span><button type="button" data-palette="violet" aria-label="Electric violet" aria-pressed="true"></button><button type="button" data-palette="blue" aria-label="Cobalt and lime" aria-pressed="false"></button><button type="button" data-palette="rose" aria-label="Cherry and peach" aria-pressed="false"></button></div>
+  <button id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button>
+</div>
+</section>
+<div class="ticker" aria-hidden="true"><div><span>REACT</span>✳<span>PYTHON</span>✳<span>POSTGRESQL</span>✳<span>PRODUCT ENGINEERING</span>✳<span>APPLIED AI</span>✳<span>REACT</span>✳<span>PYTHON</span>✳<span>POSTGRESQL</span>✳<span>PRODUCT ENGINEERING</span>✳<span>APPLIED AI</span>✳</div></div>
+<section class="section wrap" id="projects" aria-labelledby="work-title">
+  <div class="section-heading"><div><p class="eyebrow">02 / SELECTED WORK</p><h2 id="work-title">Built to <em>work.</em></h2></div><p>Explore the problem, what I built, and where each project’s limits are. Public demos are linked where available.</p></div>
+  <div class="filter-row" role="group" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All work</button><button data-filter="product" aria-pressed="false">Products</button><button data-filter="ai" aria-pressed="false">Applied AI</button><span id="project-count" role="status"></span></div>
+  <div id="work-grid" class="work-grid"></div>
+  <noscript><p><a href="https://www.sriananthacart.com">Sri Anantha Cart</a> · <a href="https://ai-resume-ranker-lowa.onrender.com/">TalentLens</a> · <a href="https://triageflow-ai.onrender.com/">TriageFlow AI</a></p></noscript>
+</section>
+<section class="lab-zone" id="lab" aria-labelledby="lab-title">
+<div class="section wrap">
+  <div class="section-heading"><div><p class="eyebrow">03 / THE INTERACTION LAB</p><h2 id="lab-title">Touch the <em>logic.</em></h2></div><p>Two small, hands-on exhibits inspired by my projects. They use synthetic examples only. Nothing is uploaded or stored.</p></div>
+  <div class="lab-deck">
+  <article class="lab-card evidence"><p class="eyebrow">01 / TALENTLENS · EVIDENCE</p><h3>Listed vs. demonstrated</h3><p>Switch between two résumé excerpts. Both mention Python. Only one tells you what the person built.</p>
+    <div class="lab-controls" role="group" aria-label="Evidence example"><button type="button" data-evidence="listed" aria-pressed="true">Listed</button><button type="button" data-evidence="proof" aria-pressed="false">Demonstrated</button></div>
+    <div class="lab-result" id="evidence-result" aria-live="polite"><span>SKILL MENTION</span><blockquote>“Skills: Python, Flask, SQL.”</blockquote><p>No project or outcome is described in this line.</p></div>
+    <a href="https://ai-resume-ranker-lowa.onrender.com/" target="_blank" rel="noopener">Open TalentLens ↗</a>
+  </article>
+  <article class="lab-card routing"><p class="eyebrow">02 / TRIAGEFLOW · ROUTING</p><h3>Change the category</h3><p>A sample production outage is routed to Engineering. Change the category to see the suggested team change.</p>
+    <div class="lab-controls" role="group" aria-label="Ticket category"><button type="button" data-route="technical" aria-pressed="true">Technical</button><button type="button" data-route="billing" aria-pressed="false">Billing</button><button type="button" data-route="feature" aria-pressed="false">Feature</button></div>
+    <div class="lab-result" id="routing-result" aria-live="polite"><span>SUGGESTED ROUTE</span><strong>Engineering Team</strong><p>Original sample: Production outage. No changes are saved.</p></div>
+    <a href="https://triageflow-ai.onrender.com/" target="_blank" rel="noopener">Open TriageFlow ↗</a>
+  </article></div>
+</div></section>
+<section class="section wrap" id="about" aria-labelledby="about-title">
+  <div class="section-heading"><div><p class="eyebrow">04 / BEHIND THE WORK</p><h2 id="about-title">Curious by <em>design.</em></h2></div><p>I like taking a feature from the data model through the interface and test cases. A good demo should show what works and what doesn’t.</p></div>
+  <div class="about-grid">
+    <article id="skills"><p class="eyebrow">TOOLKIT</p><h3>From database to UI</h3><div class="stack"><span>Python</span><span>JavaScript</span><span>React / Next.js</span><span>FastAPI</span><span>Flask</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>RAG</span><span>scikit-learn</span></div></article>
+    <article id="education"><p class="eyebrow">EDUCATION · IN PROGRESS</p><h3>Two CS degrees</h3><dl><div><dt>BITS Pilani</dt><dd>B.Sc. CS · expected 2028</dd></div><div><dt>NIAT</dt><dd>B.Tech CS · expected 2029</dd></div></dl></article>
+    <article id="experience"><p class="eyebrow">EXPERIENCE</p><h3>Building with people</h3><p>Co-built Sri Anantha Cart with one fellow intern. I’ve also run peer workshops on technical readiness and helped manage campus event budgets.</p></article>
+    <article id="achievements"><p class="eyebrow">HIGHLIGHTS</p><h3>Beyond the repo</h3><ul><li>Google Certified Educator, Level 1</li><li>Google Generative AI Foundations</li><li>Bharatiya Antariksh Hackathon 2026 participant</li></ul></article>
   </div>
-
-  <div id="app"></div>
-
-  <noscript>
-    <div style="max-width:42rem;margin:6rem auto;padding:0 1.5rem;line-height:1.6">
-      <h1>I.Gagan — Full-Stack Developer &amp; AI Engineer</h1>
-      <p>Computer science student (B.Sc. BITS Pilani, expected 2028; B.Tech NIAT, expected 2029) building full-stack applications and AI products with React, FastAPI, Flask, PostgreSQL, pgvector and RAG.</p>
-      <p>Projects: Sri Anantha Cart (client e-commerce platform), AI Resume Ranker, EventPulse AI, JanMitra AI, TriageFlow AI, SmartStock AI and an AI Mental Wellness Ecosystem.</p>
-      <p><a href="https://github.com/gagan76565">GitHub</a> · <a href="https://www.linkedin.com/in/igagan76565">LinkedIn</a></p>
-      <p>This portfolio uses JavaScript for its interactive experience.</p>
-    </div>
-  </noscript>
-
-  <script type="module" src="/src/main.js"></script>
-</body>
-</html>
+</section>
+<section id="contact" class="contact" aria-labelledby="contact-title">
+<div class="wrap contact-inner"><div><p class="eyebrow">05 / GET IN TOUCH</p><h2 id="contact-title">Let’s <em>build.</em></h2><p>Interested in full-stack, backend and applied AI internships.</p></div>
+<div class="contact-links"><a href="mailto:igagan76565@gmail.com">Email me <span>↗</span></a><a href="https://github.com/gagan76565" target="_blank" rel="noopener">GitHub <span>↗</span></a><a href="https://www.linkedin.com/in/igagan76565" target="_blank" rel="noopener">LinkedIn <span>↗</span></a><a href="/resume/I-Gagan-Resume.pdf" target="_blank" rel="noopener">View résumé <span>↗</span></a></div></div>
+</section>
+</main>
+<footer class="wrap footer"><span>I. GAGAN / SIGNAL STUDIO</span><a href="#home">Back to top ↑</a></footer>
+<dialog id="project-dialog" aria-labelledby="case-title"><div id="case-content"></div></dialog>
+<dialog id="command-dialog" aria-labelledby="command-title">
+ <div class="command-inner"><div class="dialog-top"><h2 id="command-title">Quick navigation</h2><button class="close" type="button" data-close aria-label="Close quick navigation">×</button></div>
+ <label for="command-search" class="sr-only">Search projects or sections</label><input id="command-search" type="search" placeholder="Search projects or sections…" autocomplete="off">
+ <div id="command-list"></div></div>
+</dialog>
+<script type="module" src="/src/signal.js"></script>
+</body></html>

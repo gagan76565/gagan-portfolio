@@ -17,7 +17,7 @@ const html = await readFile(join(root, 'index.html'), 'utf8');
 await writeFile(join(dist, 'index.html'), transformHtml(html, siteUrl));
 
 // robots.txt + sitemap.xml (absolute URLs need SITE_URL / Vercel's production URL)
-const robots = ['User-agent: *', 'Allow: /', siteUrl ? `Sitemap: ${siteUrl}/sitemap.xml` : '# Set SITE_URL at build time to add the Sitemap line'].join('\n') + '\n';
+const robots = ['User-agent: *', process.env.VERCEL_ENV === 'preview' ? 'Disallow: /' : 'Allow: /', siteUrl ? `Sitemap: ${siteUrl}/sitemap.xml` : '# Set SITE_URL at build time to add the Sitemap line'].join('\n') + '\n';
 await writeFile(join(dist, 'robots.txt'), robots);
 if (siteUrl) {
   const today = new Date().toISOString().slice(0, 10);
