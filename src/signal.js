@@ -52,8 +52,9 @@ const external=(url,label)=>'<a class="cta outline" href="'+escape(url)+'" targe
 const card=(p,i)=>`
 <article class="work-card" id="project-${p.id}" data-type="${p.type}">
   <div class="work-art" style="--art:${p.color}" aria-hidden="true"><span class="art-label">EXHIBIT 0${i+1} / ${p.type==='ai'?'APPLIED AI':'PRODUCT'}</span>
-    <div class="diagram"><div class="diagram-row"><b>${p.diagram[0]} <span>＋</span></b><b>${p.diagram[1]} <span>↗</span></b></div><i>${p.diagram[2]} <span>↓</span></i><b class="sample-evidence">${p.diagram[3]} <span>◉</span></b></div><span class="art-stamp">ILLUSTRATIVE SCHEMATIC</span>
+    <div class="diagram"><div class="diagram-row"><b>${p.diagram[0]} <span>＋</span></b><b>${p.diagram[1]} <span>↗</span></b></div><i>${p.diagram[2]} <span>↓</span></i><b class="sample-evidence">${p.diagram[3]} <span>◉</span></b></div><span class="diagram-beam"></span><span class="art-stamp">ILLUSTRATIVE SCHEMATIC</span>
   </div><div class="work-copy"><p class="eyebrow">${escape(p.status)}</p><h3>${escape(p.name)}</h3><p>${escape(p.lead)}</p>
+  <div class="card-trace"><button type="button" data-trace>Trace the flow <span aria-hidden="true">→</span></button><span role="status" class="trace-status"></span></div>
   <div class="work-links"><button class="cta primary" type="button" data-case="${p.id}" aria-label="Case study: ${escape(p.name)}">Case study <span aria-hidden="true">↗</span></button>${external(p.live,p.liveLabel||'Open live demo')}</div></div>
 </article>`;
 $('#work-grid').innerHTML=projectData.map(card).join('');
@@ -123,7 +124,7 @@ function renderCommands(){
   for(const p of matches){const b=document.createElement('button');b.type='button';b.textContent=p.name+'  ↗';b.addEventListener('click',()=>{const origin=restoreFocus;cmd.close();openCase(p.id,origin)});list.append(b)}
   for(const [name,href] of destinations.filter(([x])=>x.toLowerCase().includes(q))){
     const a=document.createElement('a');a.href=href;a.textContent=name;
-    if(href.startsWith('#'))a.addEventListener('click',event=>{event.preventDefault();cmd.close();location.hash=href;const section=$(href);if(section){section.tabIndex=-1;section.focus({preventScroll:true});section.scrollIntoView({block:'start'})}});
+    if(href.startsWith('#'))a.addEventListener('click',event=>{event.preventDefault();cmd.close();location.hash=href;const section=$(href);if(section){if(section instanceof HTMLDetailsElement)section.open=true;section.tabIndex=-1;section.focus({preventScroll:true});section.scrollIntoView({block:'start'})}});
     else{a.target='_blank';a.rel='noopener'}list.append(a);
   }
   if(!list.children.length){const p=document.createElement('p');p.textContent='No matching project or section.';list.append(p)}

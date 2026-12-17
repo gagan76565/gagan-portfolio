@@ -7,7 +7,7 @@ const outputs=process.env.MOTION_SHOTS;
 try {
  const page=await browser.newPage({viewport:{width:1440,height:1000}, reducedMotion:'reduce'});
  const errors=[];page.on('pageerror',e=>errors.push(e));
- await page.goto(base);
+ await page.goto(base + "/#field");
  const stage=page.locator('#field-stage'), panel=page.locator('#field');
  await stage.scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.querySelector('#field-stage').dataset.painted==='true');
@@ -32,14 +32,14 @@ try {
  await page.waitForTimeout(180);assert.notEqual(await image(),before);
  assert.deepEqual(errors,[]);
  const touch=await browser.newPage({...devices['iPhone 13'],reducedMotion:'no-preference'});
- await touch.goto(base);
+ await touch.goto(base + "/#field");
  await touch.locator('#field-stage').scrollIntoViewIfNeeded();
  await touch.getByRole('button',{name:'02 Ribbon'}).tap();
  assert.equal(await touch.getByRole('button',{name:'02 Ribbon'}).getAttribute('aria-pressed'),'true');
  assert.equal(await touch.locator('#field-stage').evaluate(n=>getComputedStyle(n).touchAction),'pan-y');
  assert.ok(await touch.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
  if(outputs)await touch.locator('#field').screenshot({path:outputs+'/Signal_Field_Mobile.png',animations:'disabled',style:'.skip,.progress{visibility:hidden!important}'});
- const fallback=await browser.newPage({javaScriptEnabled:false});await fallback.goto(base);
+ const fallback=await browser.newPage({javaScriptEnabled:false});await fallback.goto(base);await fallback.locator('#field summary').click();
  assert.ok(await fallback.locator('.field-fallback').isVisible());
  assert.ok(!await fallback.locator('#field-ignite').isVisible());
  console.log('✓ field rendering, keyboard, range, reduced motion, live motion, mobile touch controls, no-JS art, no desktop errors');

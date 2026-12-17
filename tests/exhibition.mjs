@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const {chromium,devices}=createRequire(import.meta.url)('playwright');
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox']});
+const base=process.env.TEST_BASE_URL||'http://127.0.0.1:5173';
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+ const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base);
+ const field=page.locator('#field');
+ assert.equal(await field.evaluate(n=>n.open),false);
+ assert.equal(await field.evaluate(n=>n.closest('#lab').id),'lab');
+ const card=page.locator('.work-card').first();
+ await card.getByRole('button',{name:/Case study/}).focus();
+ await page.waitForFunction(()=>document.querySelector('.work-card:focus-within .diagram-beam').getAnimations().length>0);
+ const trace=card.getByRole('button',{name:'Trace the flow'});
+ await trace.focus();await page.keyboard.press('Enter');assert.match(await card.locator('.trace-status').innerText(),/^1 \/ 3/);
+ await page.keyboard.press('Space');assert.match(await card.locator('.trace-status').innerText(),/^2 \/ 3/);
+ await page.keyboard.press('Enter');assert.match(await card.locator('.trace-status').innerText(),/^3 \/ 3/);
+ await page.getByRole('button',{name:'Demonstrated',exact:true}).click();
+ assert.notEqual(await page.locator('#evidence-result').getAttribute('data-live-signal'),null);
+ await field.locator('summary').focus(); await page.keyboard.press('Enter');assert.equal(await field.evaluate(n=>n.open),true);
+ await page.locator('.contact-links a').first().focus();
+ await page.waitForFunction(()=>document.querySelector('.contact-orbit g').getAnimations().length>0);
+ await page.waitForFunction(()=>document.querySelector('.story-rail [href="#contact"]').getAttribute('aria-current')==='location');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await card.getByRole('button',{name:/Case study/}).focus();
+ assert.equal(await card.locator('.diagram-beam').evaluate(n=>n.getAnimations().length),0);
+ assert.deepEqual(errors,[]);
+ if(process.env.MOTION_SHOTS)await page.screenshot({path:process.env.MOTION_SHOTS+'/Signal_Whole_Desktop.jpg',fullPage:true,quality:83,style:'.skip,.progress{visibility:hidden!important}'});
+ const mobile=await browser.newPage({...devices['iPhone 13'],deviceScaleFactor:1,reducedMotion:'reduce'});
+ await mobile.goto(base); await mobile.locator('#field summary').tap();assert.equal(await mobile.locator('#field').evaluate(n=>n.open),true);
+ assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ if(process.env.MOTION_SHOTS)await mobile.screenshot({path:process.env.MOTION_SHOTS+'/Signal_Whole_Mobile.jpg',fullPage:true,quality:83,style:'.skip,.progress{visibility:hidden!important}'});
+ console.log('✓ whole-page exhibit focus, scroll identity, lab changes, folded field, reduced motion, mobile and console');
+}finally{await browser.close()}
