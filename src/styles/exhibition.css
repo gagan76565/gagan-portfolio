@@ -1,0 +1,48 @@
+/* Whole-page exhibition: each chapter expresses the same signal in a different way. */
+#hello .hero-lettering{display:inline-block;color:inherit}
+#hello .hero-lettering>span{color:var(--accent)}
+.hero-line>span,.hero-line>em{display:inline-block}
+.story-rail{display:none}
+@media(min-width:1550px){
+ .story-rail{display:grid;position:fixed;z-index:9;inset:50% .5rem auto auto;transform:translateY(-50%);width:4.6rem;gap:.35rem;padding:.45rem;border:1px solid var(--line);background:#f9f5e8;border-radius:.8rem;box-shadow:0 8px 24px #16123117}
+ .story-rail a{display:grid;place-content:center;min-height:44px;text-align:center;font-size:.62rem;font-weight:700;color:var(--ink);text-decoration:none;border-radius:.45rem}
+ .story-rail a span:first-child{font-size:.75rem}
+ .story-rail a[aria-current]{background:var(--accent);color:#fff}
+}
+.mast nav a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+.work-art{isolation:isolate}
+.diagram-beam{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(120deg,transparent 24%,#fff8 48%,transparent 65%);opacity:0;transform:translateX(-100%)}
+.work-art .diagram,.art-label,.art-stamp{z-index:2}
+.work-card:focus-within .work-art,.work-card:hover .work-art{outline:2px solid currentColor;outline-offset:-4px}
+.lab-result[data-live-signal]{box-shadow:inset 4px 0 var(--accent);background-image:linear-gradient(125deg,#fff4,transparent 58%)}
+.field-in-lab{padding:0;margin-top:1.1rem;border-radius:1rem;overflow:hidden;border:1px solid #7469a7;background:#19162d;color:#fff5e8}
+.field-in-lab summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;cursor:pointer;min-height:76px;padding:.7rem 1.1rem;list-style:none}
+.field-in-lab summary::-webkit-details-marker{display:none}
+.field-in-lab summary small,.field-in-lab summary strong{display:block}.field-in-lab summary small{font-size:.62rem;color:#dbd0ff;letter-spacing:.1em}.field-in-lab summary strong{font-size:1.25rem}
+.field-toggle-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e6ff69;color:#16122c;font-size:1.65rem}
+.field-in-lab[open] .field-toggle-icon{transform:rotate(45deg)}
+.field-in-lab summary:focus-visible{outline:2px solid #ff9bd3;outline-offset:-4px}
+.field-in-lab .field-console{border:0;border-top:1px solid #7469a7;border-radius:0;box-shadow:none}
+.about-grid article{position:relative;overflow:hidden}
+.about-grid article::before{content:"";position:absolute;pointer-events:none;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0}
+.about-grid article:hover::before,.about-grid article:focus-within::before{opacity:1}
+.contact-inner{position:relative;isolation:isolate;overflow:hidden}
+.contact-orbit{position:absolute;z-index:-1;left:47%;top:50%;width:clamp(220px,46vw,590px);transform:translate(-50%,-50%);color:#32235b;opacity:.42;pointer-events:none}
+.contact-orbit g{stroke:currentColor;stroke-width:1.6;stroke-dasharray:5 9}
+.contact-node{fill:#e6ff69}
+.contact-inner:is(:hover,:focus-within) .contact-orbit{opacity:.84}
+.contact-links a:is(:hover,:focus-visible){box-shadow:inset 4px 0 #e6ff69;padding-inline-start:.75rem}
+@media(max-width:760px){.contact-orbit{left:78%;opacity:.32}.field-in-lab summary strong{font-size:1.04rem}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=reduce]) .work-card:is(:hover,:focus-within) .diagram-beam{animation:ex-beam .75s ease-out both}
+ html:not([data-motion=reduce]) .contact-inner:is(:hover,:focus-within) .contact-orbit g{animation:ex-orbit 1.1s ease-out}
+ html:not([data-motion=reduce]) .contact-orbit{transition:opacity .3s ease}
+ html:not([data-motion=reduce]) .contact-links a{transition:padding .2s ease,box-shadow .2s ease}
+}
+@keyframes ex-beam{0%{opacity:0;transform:translateX(-100%)}30%{opacity:.85}75%{opacity:.65}100%{opacity:0;transform:translateX(100%)}}
+@keyframes ex-orbit{from{stroke-dashoffset:85}to{stroke-dashoffset:0}}
+.card-trace{display:flex;flex-wrap:wrap;gap:.35rem .55rem;align-items:center;margin-block:.4rem .7rem;min-height:39px}
+.card-trace button{min-height:44px;cursor:pointer;border:1px solid var(--line);padding:.25rem .6rem;border-radius:.5rem;background:transparent;color:var(--ink);font-family:inherit;font-size:.72rem;font-weight:700}
+.card-trace button:is(:hover,:focus-visible){border-color:var(--accent);color:var(--accent)}
+.trace-status{font:700 .67rem/1.2 monospace;color:var(--ink)}
+.diagram .is-trace{outline:2px solid currentColor;outline-offset:3px;border-radius:.4rem}

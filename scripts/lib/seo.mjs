@@ -10,7 +10,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 
 export const TITLE = `${site.name} — ${site.title}`;
 export const DESCRIPTION =
-  'I.Gagan is a computer science student and full-stack developer building AI products: RAG, LLM integrations, FastAPI, React and PostgreSQL. Explore projects including Sri Anantha Cart.';
+  'I. Gagan builds commerce systems and practical AI tools. Explore Sri Anantha Cart, TalentLens, TriageFlow AI and hands-on project demos.';
 
 /** Resolve the public site URL: explicit SITE_URL wins, then Vercel's production URL, else none. */
 export function resolveSiteUrl(env = process.env) {
@@ -34,7 +34,7 @@ export function seoBlock(siteUrl) {
     `<title>${esc(TITLE)}</title>`,
     `<meta name="description" content="${esc(DESCRIPTION)}">`,
     `<meta name="author" content="${esc(site.name)}">`,
-    `<meta name="robots" content="index, follow, max-image-preview:large">`,
+    `<meta name="robots" content="${process.env.VERCEL_ENV === 'preview' ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}">`,
     siteUrl ? `<link rel="canonical" href="${esc(siteUrl)}/">` : '<!-- canonical: set SITE_URL at build time -->',
     `<meta property="og:type" content="website">`,
     `<meta property="og:site_name" content="${esc(site.name)}">`,
