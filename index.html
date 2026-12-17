@@ -10,6 +10,7 @@
 <link rel="preload" href="/fonts/inter-display-600.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/src/styles/signal.css">
 <link rel="stylesheet" href="/src/styles/kinetic.css">
+<link rel="stylesheet" href="/src/styles/field.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,6 +51,33 @@
 </div>
 </section>
 <div class="ticker" aria-hidden="true"><div><span>REACT</span>✳<span>PYTHON</span>✳<span>POSTGRESQL</span>✳<span>PRODUCT ENGINEERING</span>✳<span>APPLIED AI</span>✳<span>REACT</span>✳<span>PYTHON</span>✳<span>POSTGRESQL</span>✳<span>PRODUCT ENGINEERING</span>✳<span>APPLIED AI</span>✳</div></div>
+<section class="field-zone wrap" id="field" aria-labelledby="field-title">
+  <div class="field-console">
+    <div class="field-copy">
+      <p class="eyebrow field-index">FIELD NOTES / 001 <span>INTERACTIVE</span></p>
+      <h2 id="field-title">Make a<br><em>signal.</em></h2>
+      <p>A pocket-size generative instrument. Pick a form, change its energy, or slide across the field to bend it.</p>
+      <div class="field-buttons" role="group" aria-label="Signal forms">
+        <button type="button" data-field-form="orbit" aria-pressed="true">01 Orbit</button>
+        <button type="button" data-field-form="ribbon" aria-pressed="false">02 Ribbon</button>
+        <button type="button" data-field-form="bloom" aria-pressed="false">03 Bloom</button>
+      </div>
+      <label class="field-range">Energy <input type="range" id="field-energy" min="0" max="100" value="45"><output for="field-energy" id="field-value">45</output></label>
+      <div class="field-buttons field-actions"><button type="button" id="field-ignite">Transmit <span aria-hidden="true">✦</span></button><button type="button" id="field-reset">Reset</button></div>
+      <p id="field-status" class="field-status" role="status">Orbit · Ready</p>
+      <noscript><p>The interactive controls need JavaScript. The original artwork is shown here as a still.</p></noscript>
+    </div>
+    <div class="field-stage" id="field-stage" aria-hidden="true">
+      <svg class="field-fallback" viewBox="0 0 500 380" fill="none">
+        <circle cx="250" cy="190" r="117" stroke="#7e66f9" stroke-width="4"/>
+        <ellipse cx="250" cy="190" rx="183" ry="58" transform="rotate(-29 250 190)" stroke="#e6ff69" stroke-width="5"/>
+        <ellipse cx="250" cy="190" rx="165" ry="66" transform="rotate(29 250 190)" stroke="#ff83c6" stroke-width="4"/>
+      </svg>
+      <canvas id="field-canvas"></canvas>
+      <span class="field-mark field-mark-a">+ &nbsp; SIGNAL FIELD</span><span class="field-mark field-mark-b">FIG.02 / GENERATIVE STUDY &nbsp; +</span>
+    </div>
+  </div>
+</section>
 <section class="section wrap" id="projects" aria-labelledby="work-title">
   <div class="section-heading"><div><p class="eyebrow">02 / SELECTED WORK</p><h2 id="work-title">Built to <em>work.</em></h2></div><p>Explore the problem, what I built, and where each project’s limits are. Public demos are linked where available.</p></div>
   <div class="filter-row" role="group" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All work</button><button data-filter="product" aria-pressed="false">Products</button><button data-filter="ai" aria-pressed="false">Applied AI</button><span id="project-count" role="status"></span></div>
@@ -94,4 +122,5 @@
 </dialog>
 <script type="module" src="/src/signal.js"></script>
 <script type="module" src="/src/kinetic.js"></script>
+<script type="module" src="/src/field.js"></script>
 </body></html>

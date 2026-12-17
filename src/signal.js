@@ -115,7 +115,7 @@ function openCase(id,trigger){
   showDialog(cases,trigger);cases.scrollTop=0;
 }
 $$('[data-case]').forEach(b=>b.addEventListener('click',()=>openCase(b.dataset.case,b)));
-const destinations=[['Selected work','#projects'],['Interaction lab','#lab'],['About and education','#about'],['Contact','#contact'],['Résumé (PDF)','/resume/I-Gagan-Resume.pdf']];
+const destinations=[['Signal Field','#field'],['Selected work','#projects'],['Interaction lab','#lab'],['About and education','#about'],['Contact','#contact'],['Résumé (PDF)',$('.resume').href]];
 function renderCommands(){
   const q=search.value.trim().toLowerCase();
   const matches=projectData.filter(p=>[p.name,p.type,p.lead,...p.stack].join(' ').toLowerCase().includes(q));
